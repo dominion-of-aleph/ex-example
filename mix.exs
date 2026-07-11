@@ -16,8 +16,8 @@ defmodule ExExample.MixProject do
       ],
       # for docs
       name: "ExExample",
-      source_url: "https://github.com/anoma/ex_example",
-      homepage_url: "https://github.com/anoma/ex_example",
+      source_url: "https://github.com/dominion-of-aleph/ex-example",
+      homepage_url: "https://github.com/dominion-of-aleph/ex-example",
       docs: &docs/0
     ]
   end
@@ -58,7 +58,7 @@ defmodule ExExample.MixProject do
       ],
       licenses: ["MIT"],
       links: %{
-        "GitHub" => "https://github.com/anoma/ex_example"
+        "GitHub" => "https://github.com/dominion-of-aleph/ex-example"
       },
       files: ~w(lib mix.exs README.md LICENSE)
     ]
