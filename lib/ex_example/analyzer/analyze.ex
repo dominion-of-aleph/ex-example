@@ -5,7 +5,6 @@ defmodule ExExample.Analyze do
   I have functionality to extract modules on which an AST depends,
   function calls it makes, and definitions from a module AST.
   """
-  require Logger
 
   defmodule State do
     @moduledoc """
@@ -32,18 +31,11 @@ defmodule ExExample.Analyze do
         ]
   def extract_function_calls(ast, env) do
     state = %State{env: env}
-    Logger.debug("extracting function calls with env: #{inspect(env)}")
 
     {_, state} =
-      Macro.prewalk(ast, state, &extract_function_calls_logged/2)
+      Macro.prewalk(ast, state, &extract_function_call/2)
 
     state.called_functions
-  end
-
-  defp extract_function_calls_logged(ast, state) do
-    Logger.debug("extracting function calls from ast: #{inspect(ast)}")
-
-    extract_function_call(ast, state)
   end
 
   # qualified function call
@@ -129,15 +121,9 @@ defmodule ExExample.Analyze do
     state = %State{env: env}
 
     # walk the ast and extract the function definitions
-    {_, state} = Macro.prewalk(ast, state, &extract_def_logged/2)
+    {_, state} = Macro.prewalk(ast, state, &extract_def/2)
 
     state.functions
-  end
-
-  defp extract_def_logged(ast, state) do
-    Logger.debug("extracting defs from ast: #{inspect(ast)}")
-
-    extract_def(ast, state)
   end
 
   defp extract_def({:example, _, [{fun, _, args}, _body]} = ast, state) do
