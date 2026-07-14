@@ -6,7 +6,11 @@ defmodule ExExample.ExUnit do
     alias ExExample.Cache
 
     module_to_test = Macro.expand(module, __CALLER__)
-    examples = ExExample.execution_order(module_to_test)
+
+    examples =
+      module_to_test
+      |> ExExample.execution_order()
+      |> Enum.filter(fn {mod, _func} -> mod == module_to_test end)
 
     header =
       quote do
